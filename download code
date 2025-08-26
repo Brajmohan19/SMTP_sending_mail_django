@@ -1,0 +1,19 @@
+#code to download document from webpage
+#views.py side 
+def download_resume(request):
+    # Static folder ke andar path
+    file_path = os.path.join(settings.BASE_DIR, 'C:/Users/Rishav Parihar/Desktop/port/portfolio/static/files/BRAJ.CV.pdf')
+    file_name = 'BRAJ.CV.pdf'  # Browser me jo naam dikhana hai
+
+    # Seedha file serve karenge
+    response = FileResponse(open(file_path, 'rb'))
+    response['Content-Disposition'] = f'attachment; filename="{file_name}"'
+    return response
+ urls.py side
+path('download-resume/', views.download_resume, name='download_resume'),
+
+use anchor tage on button aur other
+<a href="{% url 'download_resume' %}">
+<div class="col-auto">
+<button class="circle-btn btn-decor2">CV view</button>
+</div></a>
